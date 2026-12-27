@@ -1,0 +1,456 @@
+{
+  "type": "FeatureCollection",
+  "name": "kuliner_melawai",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 1,
+        "nama_kuliner": "UMA OMA CAFE",
+        "jenis_kuliner": "Cafe / Masakan Nusantara",
+        "alamat": "Jl. Melawai I No.28, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.7,
+        "jam_operasional": "09.00-22.00",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0811-1010-9929",
+        "jenis_layanan": "Dine-in / Take away / Delivery",
+        "jenis_umkm": "Menengah",
+        "kisaran_harga": "Rp25.000-Rp50.000",
+        "lat": -6.24386845015195,
+        "lng": 106.801677020671,
+        "foto": "1.jpeg",
+        "deskripsi": "Kafe dan restoran tematik berkonsep besar di Jl. Melawai I yang menyajikan masakan Nusantara dengan suasana hangat dan nyaman. Dengan rating 4,7 serta kisaran harga Rp25.000–Rp50.000, tempat ini melayani dine-in, take away, dan delivery setiap hari pukul 09.00–22.00.",
+        "menu_andalan": "Aneka masakan Nusantara, paket nasi & lauk, kopi, minuman kafe",
+        "cocok_untuk": "Makan bareng teman, kumpul keluarga, nongkrong santai, makan siang & malam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.801677020671,
+          -6.24386845015195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 2,
+        "nama_kuliner": "Ayam Goreng Berkah",
+        "jenis_kuliner": "Ayam Goreng Kampung",
+        "alamat": "Jl. Wijaya IX No.4, RT.4/RW.5, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.6,
+        "jam_operasional": "09.30-22.00 (Jum 09.30-11.30 & 12.30-22.00; Sab 09.30-22.30)",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0812-8445-7444",
+        "jenis_layanan": "Dine-in / Take away / Delivery",
+        "jenis_umkm": "Menengah",
+        "kisaran_harga": "Rp38.000-Rp80.000",
+        "lat": -6.24674214973793,
+        "lng": 106.802016692645,
+        "foto": "2.jpeg",
+        "deskripsi": "Rumah makan ayam goreng kampung mapan di Jl. Wijaya IX dengan volume pengunjung tinggi dan layanan lengkap (dine-in, take away, delivery). Tersedia pilihan porsi setengah hingga satu ekor di kisaran harga Rp38.000–Rp80.000.",
+        "menu_andalan": "Ayam goreng kampung (½ ekor / 1 ekor), sambal, tahu-tempe goreng, lalapan",
+        "cocok_untuk": "Makan keluarga, makan siang kantor, makan malam rame-rame, pesan antar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.802016692645,
+          -6.24674214973793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 3,
+        "nama_kuliner": "The Misoa Story",
+        "jenis_kuliner": "Misoa / Mie",
+        "alamat": "Jl. Melawai 3 Blk M, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.7,
+        "jam_operasional": "08.00-23.00",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0878-9608-0819",
+        "jenis_layanan": "Dine-in / Take away / Drive-through",
+        "jenis_umkm": "Kecil",
+        "kisaran_harga": "Rp40.000-Rp65.000",
+        "lat": -6.24078246558251,
+        "lng": 106.800151367835,
+        "foto": "3.jpeg",
+        "deskripsi": "Kedai mie dan misoa modern di Jl. Melawai 3 yang buka panjang pukul 08.00–23.00 setiap hari. Selain dine-in dan take away, tersedia juga layanan drive-through yang praktis dengan kisaran harga Rp40.000–Rp65.000.",
+        "menu_andalan": "Misoa kuah kaldu gurih, topping & lauk pendamping, minuman pendamping",
+        "cocok_untuk": "Sarapan, makan siang cepat, makan malam hangat, drive-through / take away"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.800151367835,
+          -6.24078246558251
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 4,
+        "nama_kuliner": "Kedai Penuh Nikmat",
+        "jenis_kuliner": "Chinese Food / Fusion HK-Jepang",
+        "alamat": "Jl. Melawai IV No.25, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.7,
+        "jam_operasional": "11.00-21.00",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0851-7843-0871",
+        "jenis_layanan": "Dine-in / Take away",
+        "jenis_umkm": "Kecil",
+        "kisaran_harga": "Rp25.000-Rp75.000",
+        "lat": -6.24415486829349,
+        "lng": 106.801173815789,
+        "foto": "4.jpeg",
+        "deskripsi": "Kedai kasual di ruko Jl. Melawai IV No.25 yang memadukan hidangan Chinese food dengan gaya fusion Hong Kong–Jepang. Dengan rating 4,7 dan harga Rp25.000–Rp75.000, tersedia untuk dine-in maupun take away pukul 11.00–21.00.",
+        "menu_andalan": "Menu Chinese food, hidangan fusion Hong Kong–Jepang, aneka nasi/mie gurih",
+        "cocok_untuk": "Makan siang kasual, makan bareng teman, pecinta comfort food Asia Timur"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.801173815789,
+          -6.24415486829349
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 5,
+        "nama_kuliner": "Rumah Makan Lokiin Melawai",
+        "jenis_kuliner": "Rumah Makan / Nasi Rames",
+        "alamat": "Jl. Melawai Raya No.3, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.5,
+        "jam_operasional": "08.00-22.00 (Jum 08.00-02.00; Sab-Min 07.00-22.00)",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0813-8882-8215",
+        "jenis_layanan": "Dine-in / Take away / Delivery",
+        "jenis_umkm": "Kecil",
+        "kisaran_harga": "Rp43.000-Rp48.000",
+        "lat": -6.24573012824061,
+        "lng": 106.802413187799,
+        "foto": "5.jpeg",
+        "deskripsi": "Rumah makan nasi rames skala lokal modern di Jl. Melawai Raya No.3 dengan kisaran harga Rp43.000–Rp48.000 per porsi. Buka sejak pagi di akhir pekan (07.00) dan beroperasi hingga pukul 02.00 dini hari pada hari Jumat.",
+        "menu_andalan": "Paket nasi rames aneka lauk rumahan, sambal, lauk pendamping",
+        "cocok_untuk": "Sarapan pagi, makan siang praktis, makan malam larut (Jumat), pesan antar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.802413187799,
+          -6.24573012824061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 6,
+        "nama_kuliner": "Tjerita Rasa Bakmie dan Kopi Blok M",
+        "jenis_kuliner": "Bakmie & Kopi",
+        "alamat": "Jl. Melawai 9 No.28, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 5.0,
+        "jam_operasional": "10.00-22.00 (Jum-Sab 10.00-24.00)",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0877-8821-7647",
+        "jenis_layanan": "Dine-in / Take away",
+        "jenis_umkm": "Kecil",
+        "kisaran_harga": "Rp25.000-Rp50.000",
+        "lat": -6.24529881643831,
+        "lng": 106.800363523086,
+        "foto": "6.jpeg",
+        "deskripsi": "Kedai bakmie dan kopi lokal independen di Jl. Melawai 9 yang meraih rating tertinggi 5,0 di daftar ini. Menggabungkan santap mie halal Rp25.000–Rp50.000 dengan kopi santai, buka hingga pukul 24.00 saat Jumat–Sabtu.",
+        "menu_andalan": "Bakmie halal dengan topping pilihan, aneka kopi, minuman ringan",
+        "cocok_untuk": "Makan santai bareng teman, ngopi sore, nongkrong akhir pekan, pecinta bakmie"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.800363523086,
+          -6.24529881643831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 7,
+        "nama_kuliner": "Makan Lah! Blok M - Melawai",
+        "jenis_kuliner": "Masakan Malaysia & Singapura",
+        "alamat": "Jl. Melawai Raya F-G No.116, RT.1/RW.6, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.9,
+        "jam_operasional": "11.00-23.00",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0877-7010-9988",
+        "jenis_layanan": "Dine-in / Take away / Delivery",
+        "jenis_umkm": "Menengah",
+        "kisaran_harga": "Rp50.000-Rp125.000",
+        "lat": -6.24605103438177,
+        "lng": 106.798171908612,
+        "foto": "7.jpeg",
+        "deskripsi": "Restoran kasual menempati dua unit ruko (F–G) di Jl. Melawai Raya yang berfokus pada hidangan khas Malaysia dan Singapura. Memiliki rating 4,9 dengan kisaran harga Rp50.000–Rp125.000 serta layanan dine-in, take away, dan delivery.",
+        "menu_andalan": "Masakan khas Malaysia & Singapura, olahan nasi/mie berbumbu rempah, minuman ala kopitiam",
+        "cocok_untuk": "Makan bareng teman atau keluarga, makan malam santai, pecinta masakan Melayu–Singapura"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.798171908612,
+          -6.24605103438177
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 8,
+        "nama_kuliner": "Mbok Ndoro",
+        "jenis_kuliner": "Restoran Nusantara",
+        "alamat": "M Bloc Space, Jl. Sisingamangaraja 37 AH, RT.1/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.5,
+        "jam_operasional": "10.00-23.00 (Jum-Min 09.00-24.00)",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0812-9336-1113",
+        "jenis_layanan": "Dine-in / Take away",
+        "jenis_umkm": "Menengah",
+        "kisaran_harga": "Mulai Rp38.000",
+        "lat": -6.24108608663594,
+        "lng": 106.798703453614,
+        "foto": "8.jpeg",
+        "deskripsi": "Restoran Nusantara mapan yang berada di dalam kawasan kreatif M Bloc Space, Jl. Sisingamangaraja. Menyajikan hidangan Indonesia mulai Rp38.000 dan buka hingga tengah malam pada Jumat–Minggu.",
+        "menu_andalan": "Aneka masakan Nusantara, paket nasi & lauk tradisional, minuman segar",
+        "cocok_untuk": "Hangout di M Bloc Space, kulineran akhir pekan, makan bareng teman"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.798703453614,
+          -6.24108608663594
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 9,
+        "nama_kuliner": "Kulineria Pujasera Melawai",
+        "jenis_kuliner": "Pujasera / Food Court",
+        "alamat": "Jl. Melawai Raya XIII No.3 Blok M, RT.1/RW.3, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.5,
+        "jam_operasional": "10.00-23.00",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "Tidak tercantum",
+        "jenis_layanan": "Dine-in / Take away",
+        "jenis_umkm": "Mikro",
+        "kisaran_harga": "Rp20.000-Rp28.000",
+        "lat": -6.24635452336307,
+        "lng": 106.800699419318,
+        "foto": "9.jpeg",
+        "deskripsi": "Pujasera atau food court di Jl. Melawai Raya XIII yang mengumpulkan beragam tenant makanan terjangkau di kisaran Rp20.000–Rp28.000. Buka pukul 10.00–23.00 untuk dine-in maupun take away.",
+        "menu_andalan": "Beragam menu lintas tenant (nasi, mie, camilan, minuman terjangkau)",
+        "cocok_untuk": "Makan hemat, rombongan dengan selera berbeda-beda, makan siang cepat"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.800699419318,
+          -6.24635452336307
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 10,
+        "nama_kuliner": "BOEMI Yamgor Air Terjun BLOK M",
+        "jenis_kuliner": "Ayam Goreng / Nusantara",
+        "alamat": "Pasaraya Blok M Lt. UG, Jl. Iskandarsyah II No.2, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.9,
+        "jam_operasional": "10.00-22.00",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "IG: @boemiyamgor",
+        "jenis_layanan": "Dine-in / Take away",
+        "jenis_umkm": "Menengah",
+        "kisaran_harga": "Rp55.000-Rp150.000",
+        "lat": -6.24427747690436,
+        "lng": 106.802872738568,
+        "foto": "10.jpeg",
+        "deskripsi": "Restoran ayam goreng dan masakan Nusantara yang menempati area Pasaraya Blok M Lt. UG dengan rating 4,9. Menawarkan paket makan hingga hidangan berbagi (Rp55.000–Rp150.000) di suasana mal yang nyaman.",
+        "menu_andalan": "Paket ayam goreng & lauk Nusantara, aneka sambal, menu pendamping",
+        "cocok_untuk": "Makan keluarga di mal, kumpul rekan kerja, makan siang atau makan malam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.802872738568,
+          -6.24427747690436
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 11,
+        "nama_kuliner": "Ayam Goreng Hj. Suharti Kuliner Melawai",
+        "jenis_kuliner": "Ayam Goreng Kampung",
+        "alamat": "Jl. Panglima Polim III No.56, RT.1/RW.3, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.8,
+        "jam_operasional": "10.00-22.00",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0818-971-638",
+        "jenis_layanan": "Dine-in / Take away / Delivery",
+        "jenis_umkm": "Korporasi",
+        "kisaran_harga": "Rp25.000-Rp50.000",
+        "lat": -6.2466509082159,
+        "lng": 106.800837425266,
+        "foto": "11.jpeg",
+        "deskripsi": "Outlet jaringan ayam goreng kampung legendaris Hj. Suharti di Jl. Panglima Polim III dengan rating 4,8. Menyajikan cita rasa klasik di kisaran harga Rp25.000–Rp50.000 dengan layanan dine-in, take away, dan delivery.",
+        "menu_andalan": "Ayam goreng kampung kremes (potong / utuh), lalapan, sambal, lauk tradisional",
+        "cocok_untuk": "Makan keluarga lintas generasi, makan siang kantor, pesan antar / oleh-oleh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.800837425266,
+          -6.2466509082159
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 12,
+        "nama_kuliner": "PBTP: Urban Trattoria - Blok M",
+        "jenis_kuliner": "Restoran Italia / Pasta",
+        "alamat": "Taman Literasi Martha Christina Tiahahu, Jl. Sisingamangaraja, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.8,
+        "jam_operasional": "10.00-21.30",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "IG: @pbtp__pasta",
+        "jenis_layanan": "Dine-in / Take away / Delivery",
+        "jenis_umkm": "Korporasi",
+        "kisaran_harga": "Rp95.000-Rp154.000",
+        "lat": -6.24311019891664,
+        "lng": 106.798492446363,
+        "foto": "12.jpeg",
+        "deskripsi": "Restoran Italia bergaya urban trattoria di Taman Literasi Martha Christina Tiahahu yang menawarkan sajian pasta premium. Menjadi opsi dengan rentang harga tertinggi di dataset (Rp95.000–Rp154.000) dengan rating 4,8.",
+        "menu_andalan": "Aneka pasta khas Italia, hidangan pelengkap trattoria, minuman pendamping",
+        "cocok_untuk": "Dinner date, kumpul spesial, pecinta pasta & masakan Italia, hangout Taman Literasi"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.798492446363,
+          -6.24311019891664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 13,
+        "nama_kuliner": "Tjerita Nyonya",
+        "jenis_kuliner": "Peranakan / Jajanan Pasar",
+        "alamat": "Jl. Melawai 9 No.A7, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.6,
+        "jam_operasional": "07.00-21.00",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0817-1732-7356",
+        "jenis_layanan": "Dine-in / Take away",
+        "jenis_umkm": "Mikro",
+        "kisaran_harga": "Rp7.000-Rp47.000",
+        "lat": -6.24527612457133,
+        "lng": 106.801864305313,
+        "foto": "13.jpeg",
+        "deskripsi": "Kedai Peranakan dan jajanan pasar di Jl. Melawai 9 No.A7 dengan harga paling terjangkau di daftar ini (mulai Rp7.000–Rp47.000). Buka sejak pukul 07.00 pagi untuk dine-in maupun take away.",
+        "menu_andalan": "Aneka jajanan pasar, kue & kudapan Peranakan, minuman pendamping",
+        "cocok_untuk": "Sarapan pagi, teman ngopi/ngeteh sore, camilan oleh-oleh, jajan hemat"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.801864305313,
+          -6.24527612457133
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 14,
+        "nama_kuliner": "Maiku Cafe",
+        "jenis_kuliner": "Cafe / Dessert & Tiramisu",
+        "alamat": "Jl. Melawai 6 No.19, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.4,
+        "jam_operasional": "10.00-22.00 (Jum-Sab 10.00-24.00)",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "0811-1992-4399",
+        "jenis_layanan": "Dine-in / Take away",
+        "jenis_umkm": "Kecil",
+        "kisaran_harga": "Mulai Rp75.000",
+        "lat": -6.24433512546258,
+        "lng": 106.799434449313,
+        "foto": "14.jpeg",
+        "deskripsi": "Kafe butik spesialis dessert dan tiramisu di Jl. Melawai 6 No.19 dengan kisaran harga mulai Rp75.000. Buka hingga pukul 24.00 setiap Jumat–Sabtu untuk dine-in maupun take away.",
+        "menu_andalan": "Tiramisu, dessert manis, minuman kafe pendamping",
+        "cocok_untuk": "Dessert time, nongkrong santai, date malam akhir pekan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.799434449313,
+          -6.24433512546258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "no": 15,
+        "nama_kuliner": "Bakmie Khas Jaksel - Blok J",
+        "jenis_kuliner": "Bakmie & Misoa",
+        "alamat": "Jl. Melawai IV No.25, RT.3/RW.1, Melawai, Kby. Baru, Jakarta Selatan 12160",
+        "status_halal": "Halal",
+        "rating": 4.6,
+        "jam_operasional": "10.30-21.00",
+        "hari_operasional": "Senin-Minggu",
+        "kontak": "IG: @bakmiekhasjaksel",
+        "jenis_layanan": "Dine-in / Take away",
+        "jenis_umkm": "Mikro",
+        "kisaran_harga": "Rp25.000-Rp50.000",
+        "lat": -6.24425134180815,
+        "lng": 106.800284439515,
+        "foto": "15.jpeg",
+        "deskripsi": "Kedai bakmie dan misoa berskala ringkas di Jl. Melawai IV No.25 yang menawarkan harga ramah Rp25.000–Rp50.000 dan rating 4,6. Buka pukul 10.30–21.00 untuk dine-in maupun take away.",
+        "menu_andalan": "Bakmie gurih, misoa kuah, topping & lauk pendamping halal",
+        "cocok_untuk": "Makan siang cepat, makan hemat, pecinta bakmie & misoa, take away"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.800284439515,
+          -6.24425134180815
+        ]
+      }
+    }
+  ]
+}
