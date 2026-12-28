@@ -569,6 +569,44 @@
     border: none !important;
   }
 
+  .swatch-garis {
+    display: inline-block;
+    width: 18px;
+    margin-right: 6px;
+    border-top: 3px solid;
+    vertical-align: middle;
+  }
+
+  .popup-qgis {
+    line-height: 1.6;
+  }
+  .popup-qgis table {
+    width: 100%;
+    margin: 6px 0;
+  }
+  .popup-qgis th,
+  .popup-qgis td {
+    padding: 3px 0;
+    vertical-align: top;
+    line-height: 1.4;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .popup-qgis th {
+    white-space: nowrap;
+    padding-right: 12px;
+    font-weight: 500;
+    color: #5B6660;
+  }
+  .popup-qgis small {
+    color: #5B6660;
+  }
+  @media (max-width: 768px) {
+    .popup-terbuka .leaflet-control-container,
+    .popup-terbuka .legend-umkm-bar {
+      visibility: hidden;
+    }
+  }
+
   /* === Bar Legenda Horizontal di Tengah Bawah === */
   .legend-umkm-bar {
     position: absolute;
@@ -788,7 +826,7 @@
           <h2>Peta Persebaran Kuliner Melawai &amp; Blok M</h2>
           <span class="melawai-map-hint">
             <span class="hint-dot"></span>
-            Gunakan menu ceklis di kanan atas peta untuk menyaring skala UMKM
+            Gunakan menu ceklis di kanan atas peta untuk menyaring skala UMKM, batas wilayah, dan jalan
           </span>
         </div>
         <div id="map"></div>
@@ -807,6 +845,14 @@
 
   // 2. Deklarasi Layer Group
   var prov = new L.LayerGroup();
+
+  // Layer hasil QGIS (default: batas kelurahan & jalan utama yang aktif)
+  var qgisLayers = {
+    kota:      new L.LayerGroup(),
+    kecamatan: new L.LayerGroup(),
+    kelurahan: new L.LayerGroup().addTo(map),
+    jalan:     new L.LayerGroup().addTo(map)
+  };
 
   // Layer khusus ceklis di Layer Control (default: hanya "All" yang aktif)
   var umkmToggles = {
@@ -858,6 +904,14 @@
   var groupedOverlays = {
     "Peta Dasar": {
       'Ibu Kota Provinsi': prov
+    },
+    "Batas Wilayah": {
+      '<span class="swatch-garis" style="border-top-color:#DC2626"></span>Kelurahan Melawai': qgisLayers.kelurahan,
+      '<span class="swatch-garis" style="border-top-color:#EA580C;border-top-style:dashed"></span>Kecamatan Kebayoran Baru': qgisLayers.kecamatan,
+      '<span class="swatch-garis" style="border-top-color:#1D4ED8"></span>Kota Jakarta Selatan': qgisLayers.kota
+    },
+    "Jaringan Jalan": {
+      '<span class="swatch-garis" style="border-top-color:#F59E0B"></span>Jalan Utama Melawai': qgisLayers.jalan
     },
     "Jenis UMKM": {
       'All': umkmToggles.all,
@@ -955,6 +1009,99 @@
         return marker;
       }
     }).addTo(prov);
+  });
+
+  // 9b. Load GeoJSON hasil QGIS: batas wilayah & jalan utama
+  // Pane mengatur urutan tumpukan: kota < kecamatan < kelurahan < jalan < marker (600)
+  ['kota', 'kecamatan', 'kelurahan', 'jalan'].forEach(function(nama, i) {
+    map.createPane('pane-' + nama).style.zIndex = 410 + i * 10;
+  });
+
+  const OSM_ATTR = 'Batas &amp; jalan &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+
+  function popupQgis(judul, baris) {
+    return '<div class="popup-qgis"><strong>' + judul + '</strong>' +
+      baris.filter(Boolean).map(function(b) { return '<br>' + b; }).join('') + '</div>';
+  }
+
+  // Baris popup wilayah: [label, isi]. Kolom yang kosong di GeoJSON otomatis dilewati
+  function popupWilayah(p) {
+    var angka = function(n) { return Number(n).toLocaleString('id-ID'); };
+    var baris = [
+      ['Kecamatan', p.kecamatan],
+      ['Kota', p.kota],
+      ['Provinsi', p.provinsi],
+      ['Kode wilayah', p.kode_wilayah],
+      ['Kode pos', p.kode_pos],
+      ['Pusat pemerintahan', p.pusat_pemerintahan],
+      ['Jumlah kecamatan', p.jumlah_kecamatan],
+      ['Jumlah kelurahan', p.jumlah_kelurahan],
+      ['Luas', p.luas_km2 && angka(p.luas_km2) + ' km²'],
+      ['Penduduk', p.penduduk && angka(p.penduduk) + ' jiwa (' + p.tahun_penduduk + ')'],
+      ['Kepadatan', p.kepadatan && '± ' + angka(p.kepadatan) + ' jiwa/km²'],
+      ['Dikenal dengan', p.dikenal],
+      ['Titik kuliner', p.titik_kuliner && p.titik_kuliner + ' tempat di peta ini']
+    ];
+    return '<div class="popup-qgis"><strong>' + p.tingkat + ' ' + p.nama + '</strong><table>' +
+      baris.filter(function(b) { return b[1]; }).map(function(b) {
+        return '<tr><th scope="row">' + b[0] + '</th><td>' + b[1] + '</td></tr>';
+      }).join('') + '</table>' +
+      (p.sumber_data ? '<small>Sumber: ' + p.sumber_data + '</small>' : '') + '</div>';
+  }
+
+  // Di layar kecil, kontrol & legenda disembunyikan selama popup terbuka supaya isinya tidak tertutup
+  const layarKecil = window.matchMedia('(max-width: 768px)').matches;
+  map.on('popupopen',  function() { map.getContainer().classList.add('popup-terbuka'); });
+  map.on('popupclose', function() { map.getContainer().classList.remove('popup-terbuka'); });
+
+  function muatBatas(key, file, style) {
+    $.getJSON("<?= base_url('assets/') ?>" + file, function(data) {
+      L.geoJson(data, {
+        pane: 'pane-' + key,
+        attribution: OSM_ATTR,
+        style: style,
+        onEachFeature: function(feature, layer) {
+          var p = feature.properties;
+          layer.bindPopup(popupWilayah(p), {
+            minWidth: 250,
+            maxWidth: 290,
+            autoPanPaddingTopLeft: layarKecil ? [10, 10] : [58, 20],
+            autoPanPaddingBottomRight: layarKecil ? [10, 10] : [58, 84]
+          });
+        }
+      }).addTo(qgisLayers[key]);
+    });
+  }
+
+  muatBatas('kota', 'batas_kota_jakarta_selatan.geojson',
+    { color: '#1D4ED8', weight: 3, fillOpacity: 0.04 });
+  muatBatas('kecamatan', 'batas_kecamatan_kebayoran_baru.geojson',
+    { color: '#EA580C', weight: 3, dashArray: '8 6', fillOpacity: 0.05 });
+  muatBatas('kelurahan', 'batas_kelurahan_melawai.geojson',
+    { color: '#DC2626', weight: 3, fillOpacity: 0.08 });
+
+  // Simbologi jalan memakai kolom "kode" dari QGIS: 1 = primer, 2 = sekunder
+  $.getJSON("<?= base_url('assets/jalan_utama_melawai.geojson') ?>", function(data) {
+    L.geoJson(data, {
+      pane: 'pane-jalan',
+      attribution: OSM_ATTR,
+      style: function(feature) {
+        return feature.properties.kode === 1
+          ? { color: '#F59E0B', weight: 5, opacity: 0.9 }
+          : { color: '#FDE047', weight: 4, opacity: 0.9 };
+      },
+      onEachFeature: function(feature, layer) {
+        var nama = feature.properties.nama_jalan;
+        if (nama.charAt(0) === '(') nama = 'Jalan penghubung';
+        layer.bindPopup(popupQgis(nama, [feature.properties.kelas]));
+      }
+    }).addTo(qgisLayers.jalan);
+  });
+
+  // Kecamatan & kota jauh lebih luas dari tampilan awal, jadi peta menyesuaikan saat diceklis
+  map.on('overlayadd', function(e) {
+    if (e.layer !== qgisLayers.kota && e.layer !== qgisLayers.kecamatan) return;
+    e.layer.eachLayer(function(l) { map.fitBounds(l.getBounds(), { padding: [20, 20] }); });
   });
 
   // 10. Konfigurasi Warna, Pin SVG Dinamis & Popup Jenis UMKM

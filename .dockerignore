@@ -1,0 +1,6 @@
+.git
+.env
+.vscode
+assets/template/docs
+assets/template/build
+assets/template/pages
