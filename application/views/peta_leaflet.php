@@ -764,7 +764,7 @@
             WebGIS ini dibuat untuk menjawab kebutuhan eksplorasi lokasi secara spasial, bukan sekadar
             membaca daftar teks atau ulasan yang tersebar di banyak platform. Dengan menyajikan titik
             kuliner langsung di atas peta, pengguna dapat melihat sebaran tempat makan, memahami kedekatan
-            antarkawasan, membandingkan kategori skala usaha secara cepat lewat kode warna pin, hingga
+            antarkawasan, membandingkan kategori skala usaha secara cepat lewat bentuk dan warna ikon, hingga
             langsung membuka rute perjalanan tanpa perlu berpindah aplikasi.
           </p>
 
@@ -893,12 +893,30 @@
     attribution: 'Latihan Web GIS'
   });
 
+  var OpenStreetMap = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  });
+
+  var EsriJalan = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'Tiles &copy; Esri'
+  });
+
+  var EsriTopografi = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'Tiles &copy; Esri'
+  });
+
   // 4. Grouped Layer Control
   var baseLayers = {
     'Google Satellite Hybrid': GoogleSatelliteHybrid,
     'Esri_NatGeoWorldMap': Esri_NatGeoWorldMap,
     'GoogleMaps': GoogleMaps,
-    'GoogleRoads': GoogleRoads
+    'GoogleRoads': GoogleRoads,
+    'OpenStreetMap': OpenStreetMap,
+    'Esri Jalan': EsriJalan,
+    'Esri Topografi': EsriTopografi
   };
 
   var groupedOverlays = {
@@ -1104,15 +1122,15 @@
     e.layer.eachLayer(function(l) { map.fitBounds(l.getBounds(), { padding: [20, 20] }); });
   });
 
-  // 10. Konfigurasi Warna, Pin SVG Dinamis & Popup Jenis UMKM
+  // 10. Konfigurasi Warna, Ikon SVG & Popup Jenis UMKM
   const FOTO_URL = "<?= base_url('assets/foto/') ?>";
 
   const UMKM_CONFIG = {
-    mikro:     { label: 'Mikro',       color: '#FF00FF', dot: '#111111', chipBg: '#FDE8FD', chipText: '#8A008A', chipBorder: '#F5B5F5' },
-    kecil:     { label: 'Kecil',       color: '#6E380B', dot: '#111111', chipBg: '#F4EAE2', chipText: '#5C2F09', chipBorder: '#DFC6B2' },
-    menengah:  { label: 'Menengah',    color: '#0B7A35', dot: '#111111', chipBg: '#E3F3E9', chipText: '#0A5E29', chipBorder: '#B9DFC7' },
-    korporasi: { label: 'Korporasi',   color: '#141414', dot: '#424242', chipBg: '#EAEAEA', chipText: '#141414', chipBorder: '#C8C8C8' },
-    lainnya:   { label: 'Belum Diisi', color: '#64748B', dot: '#F8F5EE', chipBg: '#EEF2F6', chipText: '#475569', chipBorder: '#CBD5E1' }
+    mikro:     { label: 'Mikro',       color: '#FF00FF', chipBg: '#FDE8FD', chipText: '#8A008A', chipBorder: '#F5B5F5' },
+    kecil:     { label: 'Kecil',       color: '#6E380B', chipBg: '#F4EAE2', chipText: '#5C2F09', chipBorder: '#DFC6B2' },
+    menengah:  { label: 'Menengah',    color: '#0B7A35', chipBg: '#E3F3E9', chipText: '#0A5E29', chipBorder: '#B9DFC7' },
+    korporasi: { label: 'Korporasi',   color: '#141414', chipBg: '#EAEAEA', chipText: '#141414', chipBorder: '#C8C8C8' },
+    lainnya:   { label: 'Belum Diisi', color: '#64748B', chipBg: '#EEF2F6', chipText: '#475569', chipBorder: '#CBD5E1' }
   };
 
   function getUmkmKey(jenis) {
@@ -1124,25 +1142,55 @@
     return 'lainnya';
   }
 
-  function pinSvg(color, dotColor, size, strokeColor = '#F8F5EE', strokeWidth = 2.2) {
-    var h = Math.round(size * 1.32);
+  // Ikon per jenis UMKM. "bentuk" = siluet luar (ujung bawah menunjuk lokasi), "gambar" = isi berwarna putih
+  const UMKM_IKON = {
+    // Mikro: gerobak berpayung di dalam lingkaran
+    mikro: {
+      bentuk: 'M14 37A18 18 0 1 1 26 37L20 46.5Z',
+      gambar: () => `<path d="M9.5 14.5a10.5 8.5 0 0 1 21 0z"/><path d="M19.1 14h1.8v7h-1.8zM27 20.5h5.5v2H27z"/>
+        <path d="M8.5 20.5H28.5L26.8 27H10.2z"/><circle cx="14" cy="30" r="2.6"/><circle cx="23" cy="30" r="2.6"/>`
+    },
+    // Kecil: warung beratap terpal di dalam kotak
+    kecil: {
+      bentuk: 'M8 2H32a6 6 0 0 1 6 6V32a6 6 0 0 1-6 6H26L20 46.5L14 38H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6Z',
+      gambar: (warna) => `<path d="M10.5 8.5H29.5L33 16H7z"/><circle cx="10.2" cy="16" r="3.2"/><circle cx="16.7" cy="16" r="3.2"/>
+        <circle cx="23.3" cy="16" r="3.2"/><circle cx="29.8" cy="16" r="3.2"/><path d="M10 20.5H30V31.5H10z"/>
+        <path fill="${warna}" d="M22 23.5h5v8h-5zM13 23.5h6v4.5h-6z"/>`
+    },
+    // Menengah: tudung saji restoran di dalam segi enam
+    menengah: {
+      bentuk: 'M20 1.5L37.5 11V29.5L26 36L20 46.5L14 36L2.5 29.5V11Z',
+      gambar: () => `<circle cx="20" cy="11.5" r="1.9"/><path d="M9.5 24.5a10.5 10.5 0 0 1 21 0z"/>
+        <rect x="7.5" y="26" width="25" height="3" rx="1.5"/>`
+    },
+    // Korporasi: siluet gedung bertingkat
+    korporasi: {
+      bentuk: 'M13 2H27V9H35V38H26L20 46.5L14 38H5V9H13Z',
+      gambar: () => `<path d="M16 6h3v3h-3zM21 6h3v3h-3zM10 13h4v4h-4zM18 13h4v4h-4zM26 13h4v4h-4zM10 20h4v4h-4zM18 20h4v4h-4zM26 20h4v4h-4zM10 27h4v4h-4zM18 27h4v7h-4zM26 27h4v4h-4z"/>`
+    },
+    lainnya: {
+      bentuk: 'M20 2C10.6 2 3 9.6 3 19C3 31 20 46.5 20 46.5S37 31 37 19C37 9.6 29.4 2 20 2Z',
+      gambar: () => '<circle cx="20" cy="19" r="6"/>'
+    }
+  };
+
+  function ikonSvg(key, lebar) {
+    var ikon = UMKM_IKON[key], warna = UMKM_CONFIG[key].color;
     return `
-      <svg width="${size}" height="${h}" viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M16 1.5C7.99 1.5 1.5 7.99 1.5 16C1.5 27.1 16 40.5 16 40.5C16 40.5 30.5 27.1 30.5 16C30.5 7.99 24.01 1.5 16 1.5Z"
-              fill="${color}" stroke="${strokeColor}" stroke-width="${strokeWidth}"/>
-        <circle cx="16" cy="15.5" r="5" fill="${dotColor}"/>
+      <svg width="${lebar}" height="${Math.round(lebar * 1.2)}" viewBox="0 0 40 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="${ikon.bentuk}" fill="${warna}" stroke="#F8F5EE" stroke-width="2" stroke-linejoin="round"/>
+        <g fill="#FFFFFF">${ikon.gambar(warna)}</g>
       </svg>
     `;
   }
 
   function buatIkonUmkm(jenis) {
-    var cfg = UMKM_CONFIG[getUmkmKey(jenis)];
     return L.divIcon({
       className: 'blokm-marker-wrap',
-      html: `<div style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));">${pinSvg(cfg.color, cfg.dot, 30, '#F8F5EE', 2.2)}</div>`,
-      iconSize: [30, 40],
-      iconAnchor: [15, 39],
-      popupAnchor: [0, -35]
+      html: `<div style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));">${ikonSvg(getUmkmKey(jenis), 38)}</div>`,
+      iconSize: [38, 46],
+      iconAnchor: [19, 45],
+      popupAnchor: [0, -41]
     });
   }
 
@@ -1217,8 +1265,8 @@
       .bindPopup(buatPopupKuliner(p, lat, lng), {
         maxWidth: 310,
         minWidth: 280,
-        autoPanPaddingTopLeft: [58, 50],
-        autoPanPaddingBottomRight: [58, 84],
+        autoPanPaddingTopLeft: layarKecil ? [10, 10] : [58, 50],
+        autoPanPaddingBottomRight: layarKecil ? [10, 10] : [58, 84],
         className: 'kuliner-popup'
       })
       .addTo(umkmDataLayers[key]);
@@ -1292,7 +1340,7 @@
       var c = UMKM_CONFIG[k];
       return `
         <div class="legend-item">
-          <span class="legend-pin">${pinSvg(c.color, c.dot, 15, '#1E2623', 1.6)}</span>
+          <span class="legend-pin">${ikonSvg(k, 22)}</span>
           <span>${c.label}</span>
         </div>
       `;

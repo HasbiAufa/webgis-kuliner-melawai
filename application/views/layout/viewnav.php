@@ -13,6 +13,12 @@
           <li class="nav-item">
             <a href="<?= base_url('katalog') ?>" class="nav-link <?= (uri_string() == 'katalog') ? 'active' : '' ?>">Katalog</a>
           </li>
+          <li class="nav-item">
+            <a href="<?= base_url('profile') ?>" class="nav-link <?= (uri_string() == 'profile') ? 'active' : '' ?>">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a href="<?= base_url('contact') ?>" class="nav-link <?= (uri_string() == 'contact') ? 'active' : '' ?>">Contact Us</a>
+          </li>
         </ul>
       </div>
     </div>

@@ -1,0 +1,104 @@
+/* Gaya bersama halaman Profile & Contact Us (warna mengikuti halaman peta dan katalog) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --blokm-green: #1F4E3D;
+  --blokm-ink: #1E2623;
+  --blokm-cream: #F8F5EE;
+  --blokm-sage: #E3EFE9;
+  --blokm-border: #E2DBD0;
+  --blokm-muted: #5C6661;
+}
+
+body {
+  background-color: var(--blokm-cream);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--blokm-ink);
+}
+
+/* Navbar & footer */
+.main-header.navbar {
+  position: fixed !important;
+  top: 0; left: 0; right: 0;
+  z-index: 1030;
+  background-color: var(--blokm-ink) !important;
+  border-bottom: 2px solid var(--blokm-green) !important;
+}
+.main-header .navbar-brand .brand-text { color: var(--blokm-cream) !important; font-weight: 700; letter-spacing: 0.3px; }
+.main-header .nav-link { color: rgba(248, 245, 238, 0.82) !important; font-weight: 500; font-size: 14px; }
+.main-header .nav-link:hover,
+.main-header .nav-link.active { color: #F2C97D !important; }
+.content-wrapper { padding-top: 57px; background-color: var(--blokm-cream) !important; flex: 1; }
+.wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+.content-wrapper { min-height: 0 !important; }
+.main-footer {
+  background-color: var(--blokm-ink) !important;
+  color: rgba(248, 245, 238, 0.65) !important;
+  border-top: 1px solid rgba(248, 245, 238, 0.1) !important;
+  padding: 10px 24px !important;
+  font-size: 12px;
+}
+
+/* Kerangka halaman */
+.hal-page { padding: 40px 32px 56px; }
+.hal-container { max-width: 1080px; margin: 0 auto; }
+.hal-header { margin-bottom: 28px; }
+.hal-header h1 { margin: 0 0 8px; font-size: clamp(28px, 3vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; color: var(--blokm-green); }
+.hal-header p { margin: 0; max-width: 62ch; font-size: 14.5px; line-height: 1.6; color: var(--blokm-muted); }
+.hal-panel { background: #FFFFFF; border: 1px solid var(--blokm-border); border-radius: 16px; padding: 32px; }
+.hal-panel h2 { margin: 0 0 20px; font-size: 20px; font-weight: 700; color: var(--blokm-green); }
+.hal-panel h3 { margin: 28px 0 12px; font-size: 15px; font-weight: 700; }
+
+/* Profile */
+.profil-grid { display: grid; grid-template-columns: 1fr 1fr; padding: 40px 0; }
+.profil-orang { padding: 0 40px; text-align: center; min-width: 0; }
+.profil-orang + .profil-orang { border-left: 1px solid var(--blokm-border); }
+.profil-avatar {
+  display: flex; align-items: center; justify-content: center;
+  width: 128px; height: 128px; margin: 0 auto 20px;
+  border-radius: 50%; object-fit: cover;
+  background: var(--blokm-sage); color: var(--blokm-green); font-size: 52px;
+}
+.profil-orang h2 { margin: 0 0 4px; overflow-wrap: anywhere; }
+.profil-role { margin: 0 0 24px; font-size: 14.5px; font-weight: 500; color: var(--blokm-muted); }
+.profil-orang dl { margin: 0; text-align: left; font-size: 14px; }
+.profil-orang dl div { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-top: 1px solid var(--blokm-border); }
+.profil-orang dt { font-weight: 500; color: var(--blokm-muted); white-space: nowrap; }
+.profil-orang dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+
+/* Contact Us */
+.kontak-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 24px; align-items: start; }
+.kontak-info, .kontak-sosmed { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.kontak-info li { display: flex; gap: 14px; padding: 10px 0; line-height: 1.5; }
+.kontak-info i, .sosmed-item i { flex: none; width: 22px; text-align: center; font-size: 18px; line-height: 1.4; color: var(--blokm-green); }
+.kontak-info div, .sosmed-item div { min-width: 0; overflow-wrap: anywhere; }
+.kontak-info span, .sosmed-item span { display: block; font-size: 12.5px; color: var(--blokm-muted); }
+.kontak-sosmed { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sosmed-item { display: flex; align-items: center; gap: 10px; height: 100%; padding: 12px; border-radius: 10px; background: var(--blokm-cream); color: var(--blokm-ink); }
+a.sosmed-item:hover { background: var(--blokm-sage); color: var(--blokm-ink); }
+.kontak-form { display: grid; gap: 16px; }
+.form-baris { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.kontak-form label { display: block; margin: 0; font-size: 13.5px; font-weight: 600; }
+.kontak-form input, .kontak-form textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
+  border: 1px solid #8A938E; border-radius: 8px; background: #FFFFFF;
+  font: inherit; font-size: 14.5px; font-weight: 400; color: var(--blokm-ink);
+}
+.kontak-form textarea { resize: vertical; }
+.kontak-form input:focus, .kontak-form textarea:focus,
+.kontak-form button:focus-visible { outline: 2px solid var(--blokm-green); outline-offset: 2px; }
+.kontak-form button { justify-self: start; padding: 11px 22px; border: 0; border-radius: 8px; background: var(--blokm-green); color: #FFFFFF; font-size: 14.5px; font-weight: 600; }
+.kontak-form button:hover { background: #163A2D; }
+.form-catatan { margin: 0; font-size: 13px; line-height: 1.5; color: var(--blokm-muted); }
+
+@media (max-width: 768px) {
+  .hal-page { padding: 28px 16px 40px; }
+  .hal-panel { padding: 24px 20px; }
+  .kontak-grid, .profil-grid { grid-template-columns: 1fr; }
+  .profil-grid { padding: 32px 0; }
+  .profil-orang { padding: 0 20px; }
+  .profil-orang + .profil-orang { border-left: 0; border-top: 1px solid var(--blokm-border); margin-top: 32px; padding-top: 32px; }
+}
+@media (max-width: 480px) {
+  .form-baris, .kontak-sosmed { grid-template-columns: 1fr; }
+}
